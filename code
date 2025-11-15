@@ -1,0 +1,82 @@
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine("=== CALCULADORA INTERACTIVA ===");
+
+        // Pedir números positivos
+        double num1 = PedirNumeroPositivo("Introduce el primer número (positivo): ");
+        double num2 = PedirNumeroPositivo("Introduce el segundo número (positivo): ");
+
+        int opcion = 0;
+
+        // Menú iterativo
+        do
+        {
+            Console.WriteLine("\n--- MENÚ DE OPERACIONES ---");
+            Console.WriteLine("1. Suma");
+            Console.WriteLine("2. Resta");
+            Console.WriteLine("3. Multiplicación");
+            Console.WriteLine("4. División");
+            Console.WriteLine("5. Salir");
+            Console.Write("Selecciona una opción: ");
+
+            int.TryParse(Console.ReadLine(), out opcion);
+
+            switch (opcion)
+            {
+                case 1:
+                    Console.WriteLine($"Resultado: {num1} + {num2} = {num1 + num2}");
+                    break;
+
+                case 2:
+                    Console.WriteLine($"Resultado: {num1} - {num2} = {num1 - num2}");
+                    break;
+
+                case 3:
+                    Console.WriteLine($"Resultado: {num1} * {num2} = {num1 * num2}");
+                    break;
+
+                case 4:
+                    if (num2 == 0)
+                    {
+                        Console.WriteLine("Error: No se puede dividir entre 0.");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Resultado: {num1} / {num2} = {num1 / num2}");
+                    }
+                    break;
+
+                case 5:
+                    Console.WriteLine("Saliendo de la calculadora...");
+                    break;
+
+                default:
+                    Console.WriteLine("Opción no válida. Intenta otra vez.");
+                    break;
+            }
+
+        } while (opcion != 5);
+    }
+
+    // Método que solo acepta números positivos
+    static double PedirNumeroPositivo(string mensaje)
+    {
+        double numero;
+
+        while (true)
+        {
+            Console.Write(mensaje);
+
+            if (double.TryParse(Console.ReadLine(), out numero) && numero >= 0)
+            {
+                return numero;
+            }
+
+            Console.WriteLine("Error: el número debe ser positivo.");
+        }
+    }
+}
